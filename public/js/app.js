@@ -187,6 +187,15 @@ const grabber = new FrameGrabber(els.video);
 const mic = new MicMeter(onMicUpdate);
 const recorder = new Recorder();
 const fx = new CameraFX(els.video, els.fxCanvas);
+
+/**
+ * iPhone and iPad Safari show a live camera <video> at the wrong size, and
+ * sometimes black after the camera's settings change, so there the preview is
+ * always drawn through the effects canvas. What gets saved still comes
+ * straight from the camera unless a look (Night, Cinematic) is on.
+ */
+const CANVAS_PREVIEW =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 voice.onStateChange = (speaking) => mic.setSuppressed(speaking); // don't flag our own voice as noise
 
 /** Error with a short machine-readable code (see messageKeyFor). */
@@ -640,7 +649,7 @@ async function flipCamera() {
 /** Night and Cinematic are drawn through the effects canvas. */
 function applyLook({ announce = false } = {}) {
   const cine = settings.mode === "cinematic";
-  const ok = fx.setLook({ night: settings.night, cine });
+  const ok = fx.setLook({ night: settings.night, cine, preview: CANVAS_PREVIEW });
   els.stage.classList.toggle("has-fx", fx.active);
   if (!ok && (settings.night || cine)) {
     if (settings.night) {
@@ -1391,7 +1400,7 @@ async function capturePhoto(my, { auto = false } = {}) {
   try {
     shot = await takePhoto({
       video: els.video,
-      fxCanvas: fx.active ? els.fxCanvas : null,
+      fxCanvas: fx.processing ? els.fxCanvas : null,
       torch: (on) => tuneCamera(my, { torch: on }),
       front: isFrontCamera(),
       flash: settings.flash,
@@ -1449,7 +1458,7 @@ function startRecording(my, { auto = false } = {}) {
   silenceCoach(my);
 
   // With a night or cinematic look, record the processed picture.
-  const fxTrack = fx.active ? fx.captureTrack(wantedFps()) : null;
+  const fxTrack = fx.processing ? fx.captureTrack(wantedFps()) : null;
   const videoTrack = fxTrack || my.videoTrack;
   const tracks = [videoTrack, ...my.audioTracks].filter((track) => track && track.readyState === "live");
   const thumb = grabber.thumbnail(fxTrack ? els.fxCanvas : els.video);

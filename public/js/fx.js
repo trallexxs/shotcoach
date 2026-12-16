@@ -76,6 +76,7 @@ export class CameraFX {
     this.gl = null;
     this.running = false;
     this.look = { night: false, cine: false };
+    this.preview = false;
     this.handle = null;
     this.ok = false;
     this.stream = null;
@@ -84,6 +85,11 @@ export class CameraFX {
 
   get active() {
     return this.running && this.ok;
+  }
+
+  /** True when a look changes the picture (not just showing it, see preview). */
+  get processing() {
+    return this.active && (this.look.night || this.look.cine);
   }
 
   init() {
@@ -133,10 +139,16 @@ export class CameraFX {
     return this.ok;
   }
 
-  /** Turns the processed picture on/off. Returns false if it can't run here. */
-  setLook({ night = false, cine = false } = {}) {
+  /**
+   * Turns the processed picture on/off. preview=true shows the plain camera
+   * picture through this canvas too (iPhone Safari draws a live camera in a
+   * <video> at the wrong size, or black after the camera settings change).
+   * Returns false if it can't run here.
+   */
+  setLook({ night = false, cine = false, preview = false } = {}) {
     this.look = { night, cine };
-    const wanted = night || cine;
+    this.preview = preview;
+    const wanted = night || cine || preview;
     if (!wanted) {
       this.stop();
       return true;
