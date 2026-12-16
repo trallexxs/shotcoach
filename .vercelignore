@@ -1,0 +1,20 @@
+# Never upload local secrets or local-only folders to Vercel.
+# (API keys are set in Vercel → Project → Settings → Environment Variables.)
+.env
+.env.local
+.env.*.local
+node_modules
+.claude
+.vercel
+*.log
+
+# Homepage build: screenshots, checker state and kit folders the page never loads
+public/shots
+.taste-skill
+public/.taste-skill
+public/assets/photos
+public/assets/objects
+public/assets/scenes
+public/assets/effects
+public/assets/components
+public/assets/diagrams

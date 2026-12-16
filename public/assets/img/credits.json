@@ -1,0 +1,50 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f62129423.webp",
+   "files": [
+    "photo-f62129423-500.webp",
+    "photo-f62129423-960.webp",
+    "photo-f62129423.webp"
+   ],
+   "id": "f62129423",
+   "alt": "Smartphone photographer (Unsplash)",
+   "by": "James Sutton jamessutton_photography",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Smartphone_photographer_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f89307900.webp",
+   "files": [
+    "photo-f89307900-500.webp",
+    "photo-f89307900-960.webp",
+    "photo-f89307900.webp"
+   ],
+   "id": "f89307900",
+   "alt": "Smartphone photography in Joshua Tree (31162175711)",
+   "by": "Joshua Tree National Park",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Smartphone_photography_in_Joshua_Tree_(31162175711).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f187311878.webp",
+   "files": [
+    "photo-f187311878-500.webp",
+    "photo-f187311878-960.webp",
+    "photo-f187311878.webp"
+   ],
+   "id": "f187311878",
+   "alt": "Cup of coffee with heart design and glass of water on wooden table in a cafe setting",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cup_of_coffee_with_heart_design_and_glass_of_water_on_wooden_table_in_a_cafe_setting.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

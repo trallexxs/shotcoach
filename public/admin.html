@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#fffaf2" />
+    <meta name="color-scheme" content="light" />
+    <title>ShotCoach Admin</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <!-- ================================================================
+         Login (admin email + password)
+         ================================================================ -->
+    <main id="view-login" class="login" hidden>
+      <img src="/icons/icon-192.png" alt="ShotCoach" width="56" height="56" class="login-logo" />
+      <form id="login-form" class="login-card" autocomplete="on" novalidate>
+        <h1 class="login-title">Admin login</h1>
+        <label class="input-icon">
+          <span class="ico" data-ico="mail"></span>
+          <input id="login-email" type="email" placeholder="Admin email" autocomplete="username" inputmode="email" required />
+        </label>
+        <label class="input-icon">
+          <span class="ico" data-ico="lock"></span>
+          <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required />
+          <button id="toggle-password" type="button" class="eye" aria-label="Show password"><span class="ico" data-ico="eye"></span></button>
+        </label>
+        <p id="login-error" class="login-error" role="alert" hidden></p>
+        <button id="btn-login" type="submit" class="btn btn-primary btn-block">Login</button>
+        <p class="login-hint">Only the ShotCoach owner can sign in here.</p>
+      </form>
+    </main>
+
+    <!-- ================================================================
+         Admin app: sidebar + pages
+         ================================================================ -->
+    <div id="view-app" class="app" hidden>
+      <aside id="sidebar" class="sidebar">
+        <div class="side-brand">
+          <img src="/icons/icon-192.png" alt="" width="40" height="40" />
+          <span>ShotCoach <b>Admin</b></span>
+        </div>
+        <nav class="side-nav" aria-label="Admin sections">
+          <a href="#dashboard" data-page="dashboard"><span class="ico" data-ico="dashboard"></span>Dashboard</a>
+          <a href="#users" data-page="users"><span class="ico" data-ico="users"></span>Users<span id="nav-users" class="nav-count"></span></a>
+          <a href="#analytics" data-page="analytics"><span class="ico" data-ico="chart"></span>Analytics</a>
+          <a href="#activity" data-page="activity"><span class="ico" data-ico="eye"></span>Activity monitoring</a>
+          <a href="#trash" data-page="trash"><span class="ico" data-ico="trash"></span>Trash<span id="nav-trash" class="nav-badge" hidden></span></a>
+          <a href="#settings" data-page="settings"><span class="ico" data-ico="settings"></span>Settings</a>
+          <a href="#help" data-page="help"><span class="ico" data-ico="help"></span>Help</a>
+        </nav>
+        <div class="side-foot">
+          <span class="side-email" id="admin-email"></span>
+          <button id="btn-logout" type="button" class="btn btn-ghost btn-small">Log out</button>
+        </div>
+      </aside>
+      <div id="scrim" class="scrim" hidden></div>
+
+      <div class="main">
+        <header class="topbar">
+          <button id="btn-menu" type="button" class="menu-btn" aria-label="Open menu"><span class="ico" data-ico="menu"></span></button>
+          <div class="topbar-title">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-sub" class="muted"></p>
+          </div>
+          <div class="top-actions">
+            <span id="updated" class="muted small"></span>
+            <button id="btn-refresh" type="button" class="btn btn-ghost btn-small"><span class="ico" data-ico="refresh"></span>Refresh</button>
+          </div>
+        </header>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <!-- Dashboard -->
+        <section id="page-dashboard" class="page" data-title="Dashboard">
+          <h2 class="section-title">Today</h2>
+          <div id="kpi-today" class="kpis"></div>
+          <h2 class="section-title">All time</h2>
+          <div id="kpi-total" class="kpis"></div>
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-head"><h3 class="card-title">Free AI limit (Gemini)</h3><span id="quota-reset" class="muted small"></span></div>
+              <div id="quota-body"></div>
+              <a href="#settings" class="small">Change the limit in Settings →</a>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3 class="card-title">Latest activity</h3><a href="#activity" class="small">See all →</a></div>
+              <div id="dash-activity"></div>
+            </section>
+          </div>
+          <div class="grid-2">
+            <section class="card"><h3 class="card-title">Visits per day</h3><p class="muted small">Last 14 days</p><div id="chart-dash-visits" class="chart"></div></section>
+            <section class="card"><h3 class="card-title">AI tips per day</h3><p class="muted small">Last 14 days</p><div id="chart-dash-calls" class="chart"></div></section>
+          </div>
+        </section>
+
+        <!-- Users -->
+        <section id="page-users" class="page" data-title="Users" hidden>
+          <div id="kpi-users" class="kpis kpis-3"></div>
+          <section class="card">
+            <div class="users-tools">
+              <div class="seg" role="radiogroup" aria-label="Show">
+                <button type="button" role="radio" aria-checked="true" data-filter="all">All</button>
+                <button type="button" role="radio" aria-checked="false" data-filter="email">Email</button>
+                <button type="button" role="radio" aria-checked="false" data-filter="guest">Guests</button>
+              </div>
+              <input id="users-search" type="search" class="field" placeholder="Search ID, username, name or email" aria-label="Search users" />
+              <select id="users-sort" class="field field-select" aria-label="Sort users">
+                <option value="lastSeen">Last visit</option>
+                <option value="seconds">Most time on site</option>
+                <option value="visits">Most visits</option>
+                <option value="num">Newest ID</option>
+              </select>
+            </div>
+            <div id="users-table" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <!-- Analytics -->
+        <section id="page-analytics" class="page" data-title="Analytics" hidden>
+          <h2 class="section-title">Time spent on ShotCoach</h2>
+          <div id="kpi-time" class="kpis"></div>
+          <div class="grid-2">
+            <section class="card"><h3 class="card-title">Minutes on site per day</h3><p class="muted small">Last 30 days</p><div id="chart-minutes" class="chart"></div></section>
+            <section class="card">
+              <h3 class="card-title">Most time on site</h3><p class="muted small">Top 10 users, all time</p>
+              <div id="top-time" class="table-wrap"></div>
+            </section>
+          </div>
+          <div class="grid-2">
+            <section class="card"><h3 class="card-title">Time by sign-in type</h3><p class="muted small">Last 30 days</p><div id="list-time-type" class="bar-list"></div></section>
+            <section class="card"><h3 class="card-title">Visits per day</h3><p class="muted small">Last 30 days</p><div id="chart-visits" class="chart"></div></section>
+          </div>
+          <div class="grid-2">
+            <section class="card"><h3 class="card-title">AI tips per day</h3><p class="muted small">Last 30 days</p><div id="chart-calls" class="chart"></div></section>
+            <section class="card"><h3 class="card-title">Videos recorded per day</h3><p class="muted small">Last 30 days</p><div id="chart-clips" class="chart"></div></section>
+          </div>
+          <div class="grid-3">
+            <section class="card"><h3 class="card-title">Languages</h3><p class="muted small">AI tips, last 7 days</p><div id="list-langs" class="bar-list"></div></section>
+            <section class="card"><h3 class="card-title">What people film</h3><p class="muted small">AI tips, last 7 days</p><div id="list-types" class="bar-list"></div></section>
+            <section class="card"><h3 class="card-title">Problems</h3><p class="muted small">Last 7 days</p><div id="list-errors" class="bar-list"></div></section>
+          </div>
+        </section>
+
+        <!-- Activity monitoring -->
+        <section id="page-activity" class="page" data-title="Activity monitoring" hidden>
+          <section class="card">
+            <div class="seg seg-wrap" role="radiogroup" aria-label="Show">
+              <button type="button" role="radio" aria-checked="true" data-act="all">All</button>
+              <button type="button" role="radio" aria-checked="false" data-act="signup">Sign-ups</button>
+              <button type="button" role="radio" aria-checked="false" data-act="login">Sign-ins</button>
+              <button type="button" role="radio" aria-checked="false" data-act="new_guest">New guests</button>
+              <button type="button" role="radio" aria-checked="false" data-act="admin">Admin actions</button>
+              <button type="button" role="radio" aria-checked="false" data-act="problem">Problems</button>
+            </div>
+            <div id="activity-list" class="activity"></div>
+          </section>
+        </section>
+
+        <!-- Trash -->
+        <section id="page-trash" class="page" data-title="Trash" hidden>
+          <section class="card">
+            <div class="card-head">
+              <p class="muted small trash-note">Users in the trash are hidden and email accounts can't sign in. Restore them, or delete them forever.</p>
+              <button id="btn-empty-trash" type="button" class="btn btn-danger btn-small">Empty trash</button>
+            </div>
+            <div id="trash-table" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <!-- Settings -->
+        <section id="page-settings" class="page" data-title="Settings" hidden>
+          <section class="card">
+            <h3 class="card-title">Free AI limit</h3>
+            <form id="limit-form" class="limit-form">
+              <label for="limit-input" class="field-label">Daily request limit for the Gemini model</label>
+              <div class="limit-row">
+                <input id="limit-input" type="number" min="0" step="1" inputmode="numeric" class="field" placeholder="e.g. 1000" />
+                <button type="submit" class="btn btn-primary btn-small">Save</button>
+              </div>
+              <p class="muted small">Find it in <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener">Google AI Studio → Rate limits</a> (requests per day). Enter 0 to remove it.</p>
+              <p id="limit-status" class="small" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="card">
+            <h3 class="card-title">Admin account</h3>
+            <dl class="info-list" id="admin-info"></dl>
+            <p class="muted small">To change the admin password: Vercel → shotcoach → Settings → Environment Variables → edit <code>ADMIN_PASSWORD</code>, then redeploy. To change the admin email, set <code>ADMIN_EMAIL</code> there.</p>
+          </section>
+          <section class="card">
+            <h3 class="card-title">Data</h3>
+            <dl class="info-list" id="data-info"></dl>
+          </section>
+        </section>
+
+        <!-- Help -->
+        <section id="page-help" class="page" data-title="Help" hidden>
+          <section class="card help">
+            <h3>What each section shows</h3>
+            <ul>
+              <li><b>Dashboard</b> — today's and all-time numbers, the free AI limit, latest activity.</li>
+              <li><b>Users</b> — every guest and email user: ID, username, name, email, visits, time on site. Tap a user for details, to reset their password, or to move them to the trash.</li>
+              <li><b>Analytics</b> — how many minutes and hours people spend on ShotCoach, per day and per user, plus visits, AI tips, videos, languages and problems.</li>
+              <li><b>Activity monitoring</b> — a timeline of sign-ups, sign-ins, new guests, admin actions and problems.</li>
+              <li><b>Trash</b> — users you removed. Restore them, or delete them forever.</li>
+            </ul>
+            <h3>Questions</h3>
+            <p><b>Can I see a user's password?</b> No — nobody can. Passwords are stored only in a scrambled one-way form, so they can't be read back, even by the admin. Use <b>Reset password</b> to set a new one and tell the user.</p>
+            <p><b>Are the numbers real?</b> Yes. Everything comes from what people actually did in the app. Nothing is estimated or made up; empty means nothing happened yet.</p>
+            <p><b>How is time on site counted?</b> While ShotCoach is open on screen, the app reports the time about once a minute. Time with the app in the background isn't counted.</p>
+            <p><b>What is a visit?</b> Opening ShotCoach. Coming back after more than 30 minutes away counts as a new visit.</p>
+            <p><b>Who are guests?</b> People who chose “Continue as guest”. They're anonymous: each phone or browser gets a random ID and a username like <i>guest1004</i>.</p>
+            <p><b>What happens to a deleted guest?</b> Their record is removed. If the same phone visits again, it appears as a new guest.</p>
+          </section>
+        </section>
+
+        <p class="footnote muted small">ShotCoach admin · numbers come only from real app usage · no photos, videos or passwords are ever shown or stored in readable form</p>
+      </div>
+    </div>
+
+    <!-- User details drawer -->
+    <aside id="drawer" class="drawer" hidden aria-labelledby="drawer-title">
+      <div class="drawer-card" role="dialog" aria-modal="true">
+        <div class="drawer-head">
+          <div class="avatar" id="drawer-avatar"></div>
+          <div>
+            <h2 id="drawer-title"></h2>
+            <p id="drawer-sub" class="muted small"></p>
+          </div>
+          <button id="drawer-close" type="button" class="icon-btn" aria-label="Close"><span class="ico" data-ico="close"></span></button>
+        </div>
+        <dl id="drawer-info" class="info-list"></dl>
+        <div class="drawer-actions">
+          <button id="drawer-reset" type="button" class="btn btn-primary">Reset password</button>
+          <button id="drawer-trash" type="button" class="btn btn-danger-ghost">Move to trash</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Dialog (confirm / reset password / result) -->
+    <div id="modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div>
+        <div class="modal-actions">
+          <button id="modal-cancel" type="button" class="btn btn-ghost">Cancel</button>
+          <button id="modal-ok" type="button" class="btn btn-primary">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+# Secrets: API keys live in Vercel (Project → Settings → Environment Variables)
+.env
+.env.*
+!.env.example
+
+# Installed and local-only files
+node_modules/
+.vercel/
+.claude/settings.local.json
+*.log
+.DS_Store
+
+# Homepage build tooling: checker state, screenshots and kit folders the site never loads
+.taste-skill/
+public/.taste-skill/
+public/shots/
+public/assets/photos/
+public/assets/objects/
+public/assets/scenes/
+public/assets/effects/
+public/assets/components/
+public/assets/diagrams/

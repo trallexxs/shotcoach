@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f0f0e" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="ShotCoach — your AI director for every shot." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ShotCoach" />
+    <title>ShotCoach</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- =====================================================================
+         Screen 0 — Welcome: continue as guest, or sign in with email
+         ===================================================================== -->
+    <main id="screen-welcome" class="screen screen-welcome" aria-labelledby="welcome-title">
+      <div class="welcome-inner">
+        <div class="lang-bar">
+          <div class="segmented segmented-sm" role="radiogroup" data-i18n-aria="language">
+            <button type="button" role="radio" aria-checked="true" data-lang="en" lang="en">EN</button>
+            <button type="button" role="radio" aria-checked="false" data-lang="ru" lang="ru">RU</button>
+            <button type="button" role="radio" aria-checked="false" data-lang="uz" lang="uz">UZ</button>
+          </div>
+        </div>
+
+        <header class="welcome-brand">
+          <svg class="brand-logo welcome-logo" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="16" cy="16" r="5.5" class="brand-dot" />
+          </svg>
+          <h1 id="welcome-title" class="brand-name">Shot<span>Coach</span></h1>
+        </header>
+
+        <p class="welcome-headline" data-i18n="welcomeHeadline"></p>
+
+        <ol class="welcome-steps">
+          <li><span class="welcome-step-num">1</span><span data-i18n="step1"></span></li>
+          <li><span class="welcome-step-num">2</span><span data-i18n="step2"></span></li>
+          <li><span class="welcome-step-num">3</span><span data-i18n="step3"></span></li>
+        </ol>
+
+        <button id="btn-guest" type="button" class="btn-primary" data-i18n="startFilming"></button>
+        <p class="welcome-sub" data-i18n="welcomeSub"></p>
+
+        <button id="btn-show-auth" type="button" class="btn-ghost welcome-auth-toggle" aria-expanded="false" aria-controls="auth-panel" data-i18n="haveAccount"></button>
+
+        <div id="auth-panel" class="auth-panel" hidden>
+          <form id="auth-form" class="auth-form" novalidate>
+            <div class="segmented segmented-2" role="radiogroup" data-i18n-aria="emailSignIn">
+              <button type="button" role="radio" aria-checked="true" data-auth-mode="login" data-i18n="signIn"></button>
+              <button type="button" role="radio" aria-checked="false" data-auth-mode="signup" data-i18n="newAccount"></button>
+            </div>
+            <div id="signup-fields" hidden>
+              <label for="auth-name" class="custom-label"><span data-i18n="yourName"></span> <span class="optional" data-i18n="optional"></span></label>
+              <input id="auth-name" class="custom-input auth-input" type="text" autocomplete="name" maxlength="60" />
+              <label for="auth-username" class="custom-label" data-i18n="username"></label>
+              <input id="auth-username" class="custom-input auth-input" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" data-i18n-placeholder="usernamePlaceholder" />
+              <p class="auth-hint" data-i18n="usernameHint"></p>
+            </div>
+            <label for="auth-email" id="auth-email-label" class="custom-label"></label>
+            <input id="auth-email" class="custom-input auth-input" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" required />
+            <label for="auth-password" class="custom-label" data-i18n="password"></label>
+            <input id="auth-password" class="custom-input auth-input" type="password" autocomplete="current-password" minlength="8" required />
+            <p id="auth-password-hint" class="auth-hint" data-i18n="passwordHint" hidden></p>
+            <p id="auth-error" class="auth-error" role="alert" hidden></p>
+            <button id="auth-submit" type="submit" class="btn-secondary auth-submit"></button>
+          </form>
+        </div>
+
+        <p class="welcome-note" data-i18n="welcomeNote"></p>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         Screen 1 — Start: choose video type, language, tips
+         ===================================================================== -->
+    <main id="screen-start" class="screen screen-start is-active" aria-labelledby="app-title">
+      <div class="start-inner">
+        <header class="brand">
+          <div class="brand-row">
+            <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle cx="16" cy="16" r="5.5" class="brand-dot" />
+            </svg>
+            <h1 id="app-title" class="brand-name">Shot<span>Coach</span></h1>
+            <button id="btn-install" type="button" class="install-btn" hidden>
+              <span class="btn-icon" data-icon="download"></span><span data-i18n="installApp"></span>
+            </button>
+          </div>
+          <p class="account-line">
+            <span id="account-label"></span>
+            <button id="btn-account" type="button" class="link-btn"></button>
+          </p>
+        </header>
+
+        <section class="start-section" aria-labelledby="lang-title">
+          <h2 id="lang-title" class="section-title" data-i18n="language"></h2>
+          <p class="section-sub" data-i18n="langHint"></p>
+          <div class="segmented" role="radiogroup" aria-labelledby="lang-title">
+            <button type="button" role="radio" aria-checked="true" data-lang="en" lang="en">English</button>
+            <button type="button" role="radio" aria-checked="false" data-lang="ru" lang="ru">Русский</button>
+            <button type="button" role="radio" aria-checked="false" data-lang="uz" lang="uz">Oʻzbekcha</button>
+          </div>
+        </section>
+
+        <section class="start-section" aria-labelledby="type-title">
+          <h2 id="type-title" class="section-title" data-i18n="typeTitle"></h2>
+          <p class="section-sub" data-i18n="typeSub"></p>
+          <div class="type-grid" role="radiogroup" aria-labelledby="type-title">
+            <button type="button" class="type-card" role="radio" aria-checked="false" data-type="cinematic_broll">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" /></svg>
+              <span class="type-name" data-i18n="type_cinematic_broll"></span>
+              <span class="type-hint" data-i18n="type_cinematic_broll_hint"></span>
+            </button>
+            <button type="button" class="type-card" role="radio" aria-checked="false" data-type="workout">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11" /></svg>
+              <span class="type-name" data-i18n="type_workout"></span>
+              <span class="type-hint" data-i18n="type_workout_hint"></span>
+            </button>
+            <button type="button" class="type-card" role="radio" aria-checked="false" data-type="talking">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5" /><path d="M16.5 4.5c1.5.9 2.5 2.4 2.5 4.1s-1 3.2-2.5 4.1" /></svg>
+              <span class="type-name" data-i18n="type_talking"></span>
+              <span class="type-hint" data-i18n="type_talking_hint"></span>
+            </button>
+            <button type="button" class="type-card" role="radio" aria-checked="false" data-type="product">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.5l-9-4.5-9 4.5 9 4.5 9-4.5z" /><path d="M3 7.5v9l9 4.5 9-4.5v-9M12 12v9" /></svg>
+              <span class="type-name" data-i18n="type_product"></span>
+              <span class="type-hint" data-i18n="type_product_hint"></span>
+            </button>
+            <button type="button" class="type-card" role="radio" aria-checked="false" data-type="portrait">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="12" cy="10" r="3" /><path d="M6.5 19c1-2.6 3.1-4 5.5-4s4.5 1.4 5.5 4" /></svg>
+              <span class="type-name" data-i18n="type_portrait"></span>
+              <span class="type-hint" data-i18n="type_portrait_hint"></span>
+            </button>
+            <button type="button" class="type-card" role="radio" aria-checked="false" data-type="walking">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="4.5" r="2" /><path d="M9 21l2.6-5.6L15 18v3" /><path d="M8 12l3.5-3.5 3 1.5 2.5 3" /><path d="M11.5 8.5L11 15.5" /></svg>
+              <span class="type-name" data-i18n="type_walking"></span>
+              <span class="type-hint" data-i18n="type_walking_hint"></span>
+            </button>
+            <button type="button" class="type-card type-card-wide" role="radio" aria-checked="false" data-type="custom">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7-4.7-1.8 4.7-1.8z" /><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" /></svg>
+              <span class="type-text">
+                <span class="type-name" data-i18n="type_custom"></span>
+                <span class="type-hint" data-i18n="type_custom_hint"></span>
+              </span>
+            </button>
+          </div>
+
+          <div id="custom-wrap" class="custom-wrap" hidden>
+            <label for="custom-input" class="custom-label" data-i18n="customLabel"></label>
+            <textarea id="custom-input" class="custom-input" rows="3" maxlength="300" data-i18n-placeholder="customPlaceholder"></textarea>
+          </div>
+        </section>
+
+        <section class="start-section">
+          <label class="switch-row" for="tips-switch">
+            <span class="switch-text">
+              <span class="switch-title" data-i18n="tipsTitle"></span>
+              <span class="switch-hint" data-i18n="tipsHint"></span>
+            </span>
+            <input id="tips-switch" class="switch" type="checkbox" role="switch" checked />
+          </label>
+        </section>
+      </div>
+
+      <footer class="start-footer">
+        <p id="start-hint" class="start-hint" aria-live="polite"></p>
+        <button id="btn-start" type="button" class="btn-primary" data-i18n="startFilming" disabled></button>
+        <button id="btn-library-start" type="button" class="btn-ghost btn-library-start">
+          <span class="btn-icon" data-icon="library"></span>
+          <span data-i18n="libraryTitle"></span>
+          <span id="start-lib-count" class="count-chip" hidden></span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- =====================================================================
+         "Install app" steps (iPhone, or Android without the install dialog)
+         ===================================================================== -->
+    <div id="install-sheet" class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="install-title" hidden>
+      <div class="install-card">
+        <img class="install-icon" src="/icons/icon-192.png" alt="" width="64" height="64" />
+        <h2 id="install-title" class="install-title" data-i18n="installTitle"></h2>
+        <ol id="install-ios" class="install-steps">
+          <li data-i18n-html="iosStep1"></li>
+          <li data-i18n-html="iosStep2"></li>
+          <li data-i18n-html="iosStep3"></li>
+        </ol>
+        <ol id="install-android" class="install-steps" hidden>
+          <li data-i18n-html="androidStep1"></li>
+          <li data-i18n-html="androidStep2"></li>
+          <li data-i18n-html="androidStep3"></li>
+        </ol>
+        <p class="install-note" data-i18n="installNote"></p>
+        <button id="btn-install-close" type="button" class="btn-primary" data-i18n="gotIt"></button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         Permission explainer (shown before the browser's own prompt)
+         ===================================================================== -->
+    <section id="screen-permission" class="screen screen-sheet" role="dialog" aria-modal="true" aria-labelledby="perm-title">
+      <div class="sheet">
+        <div class="sheet-icon"><span data-icon="camera"></span><span data-icon="mic"></span></div>
+        <h2 id="perm-title" class="sheet-title" data-i18n="permTitle"></h2>
+        <p class="sheet-text" data-i18n="permIntro"></p>
+        <ul class="perm-list">
+          <li><span class="perm-li-icon" data-icon="camera"></span><span data-i18n="permCamera"></span></li>
+          <li><span class="perm-li-icon" data-icon="mic"></span><span data-i18n="permMic"></span></li>
+          <li><span class="perm-li-icon" data-icon="lock"></span><span data-i18n="permPrivacy"></span></li>
+        </ul>
+        <button id="btn-allow" type="button" class="btn-primary" data-i18n="permAllow"></button>
+        <p class="sheet-hint" data-i18n="permHint"></p>
+        <button id="btn-perm-back" type="button" class="btn-ghost" data-i18n="back"></button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Error screen (permission denied, no camera, not HTTPS, …)
+         ===================================================================== -->
+    <section id="screen-error" class="screen screen-sheet" role="alertdialog" aria-modal="true" aria-labelledby="error-title">
+      <div class="sheet">
+        <div class="sheet-icon sheet-icon-error"><span data-icon="alert"></span></div>
+        <h2 id="error-title" class="sheet-title"></h2>
+        <p id="error-body" class="sheet-text"></p>
+        <button id="btn-error-retry" type="button" class="btn-primary" data-i18n="tryAgain"></button>
+        <button id="btn-error-back" type="button" class="btn-ghost" data-i18n="back"></button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Screen 2 — Live camera (full screen, follows the phone's rotation)
+         ===================================================================== -->
+    <section id="screen-camera" class="screen screen-camera" data-i18n-aria="liveCamera">
+      <div id="stage" class="stage" data-mode="video">
+        <video id="video" class="video" playsinline muted autoplay></video>
+        <!-- Night / cinematic look: the processed picture is drawn (and recorded) here -->
+        <canvas id="fx-canvas" class="video fx-canvas" hidden></canvas>
+
+        <!-- Rule-of-thirds grid -->
+        <div id="grid" class="grid" aria-hidden="true">
+          <i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i>
+        </div>
+
+        <!-- Turns green when the shot is "Perfect — hold it" -->
+        <div id="frame-border" class="frame-border" aria-hidden="true"></div>
+
+        <!-- White screen used as a flash for the selfie camera, and the shutter blink -->
+        <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
+
+        <!-- Top bar: close · flash · night · mic level … score -->
+        <div class="hud-top">
+          <div class="hud-left">
+            <button id="btn-close" type="button" class="round-btn" data-i18n-aria="close">
+              <span data-icon="close"></span>
+            </button>
+            <button id="btn-flash" type="button" class="round-btn" aria-pressed="false" data-i18n-aria="flash">
+              <span class="btn-glyph" data-icon="flashOff"></span>
+            </button>
+            <button id="btn-night" type="button" class="round-btn" aria-pressed="false" data-i18n-aria="night">
+              <span data-icon="moon"></span>
+            </button>
+            <div id="mic-meter" class="mic-meter" aria-hidden="true">
+              <span class="mic-icon" data-icon="mic"></span>
+              <span class="mic-bars"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+
+          <div id="score-badge" class="score-badge coach-only tips-only" aria-live="polite">
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <circle class="score-track" cx="22" cy="22" r="19" />
+              <circle id="score-ring" class="score-ring" cx="22" cy="22" r="19" />
+            </svg>
+            <span id="score-value" class="score-value">–</span>
+            <span class="score-label" data-i18n="score"></span>
+          </div>
+        </div>
+
+        <div id="status-pill" class="status-pill coach-only tips-only" aria-live="polite"></div>
+
+        <!-- Recording timer -->
+        <div id="rec-pill" class="rec-pill" role="timer" hidden>
+          <span class="rec-dot"></span><span id="rec-time">0:00</span>
+        </div>
+
+        <!-- Warnings -->
+        <div id="banner" class="banner coach-only" role="alert" hidden>
+          <span data-icon="alert"></span><span data-i18n="noisy"></span>
+        </div>
+        <div id="toast" class="toast" role="status" hidden></div>
+
+        <!-- Side tools: tips on/off, settings -->
+        <div class="side-tools coach-only">
+          <button id="btn-tips" type="button" class="tool-btn is-on" aria-pressed="true">
+            <span class="tool-icon" data-icon="tips"></span><span class="tool-label" data-i18n="tips"></span>
+          </button>
+          <button id="btn-settings" type="button" class="tool-btn" aria-haspopup="dialog">
+            <span class="tool-icon" data-icon="settings"></span><span class="tool-label" data-i18n="settings"></span>
+          </button>
+        </div>
+
+        <!-- The current tip (fades away after a few seconds) -->
+        <div id="instruction" class="instruction coach-only tips-only is-empty" aria-live="polite">
+          <div id="instruction-icon" class="instruction-icon"></div>
+          <p id="instruction-text" class="instruction-text"></p>
+        </div>
+
+        <!-- Auto countdown (tap to cancel) -->
+        <button id="countdown" type="button" class="countdown" hidden>
+          <span id="countdown-num" class="countdown-num">3</span>
+          <span class="countdown-hint" data-i18n="countdownCancel"></span>
+        </button>
+
+        <!-- Settings panel: every option can be turned on or off -->
+        <div id="cam-settings" class="cam-settings" role="dialog" aria-modal="true" aria-labelledby="cam-settings-title" hidden>
+          <div class="cam-settings-panel">
+            <div class="cam-settings-head">
+              <h2 id="cam-settings-title" data-i18n="settings"></h2>
+              <button id="btn-settings-close" type="button" class="round-btn" data-i18n-aria="close"><span data-icon="close"></span></button>
+            </div>
+            <div class="cam-settings-body">
+              <h3 class="set-group" data-i18n="setCamera"></h3>
+              <div class="set-row"><span class="set-label" data-i18n="setResolution"></span><div id="set-res" class="segmented segmented-sm set-seg" role="radiogroup"><button type="button" role="radio" aria-checked="false" data-value="720">720p</button><button type="button" role="radio" aria-checked="false" data-value="1080">1080p</button><button type="button" role="radio" aria-checked="false" data-value="2160">4K</button></div></div>
+              <div class="set-row"><span class="set-label" data-i18n="setFps"></span><div id="set-fps" class="segmented segmented-sm set-seg" role="radiogroup"><button type="button" role="radio" aria-checked="false" data-value="auto" data-i18n="setAuto"></button><button type="button" role="radio" aria-checked="false" data-value="24">24</button><button type="button" role="radio" aria-checked="false" data-value="30">30</button><button type="button" role="radio" aria-checked="false" data-value="60">60</button></div></div>
+              <div class="set-row"><span class="set-label" data-i18n="setShutter"></span><div id="set-shutter" class="segmented segmented-sm set-seg" role="radiogroup"><button type="button" role="radio" aria-checked="false" data-value="auto" data-i18n="setAuto"></button><button type="button" role="radio" aria-checked="false" data-value="60">1/60</button><button type="button" role="radio" aria-checked="false" data-value="250">1/250</button><button type="button" role="radio" aria-checked="false" data-value="1000">1/1000</button></div></div>
+              <p id="set-note" class="set-note" hidden></p>
+              <h3 class="set-group" data-i18n="setCoach"></h3>
+              <label class="set-switch" for="set-tips"><span class="switch-text"><span class="switch-title" data-i18n="tipsTitle"></span><span class="switch-hint" data-i18n="tipsHint"></span></span><input id="set-tips" class="switch" type="checkbox" role="switch" /></label>
+              <label class="set-switch" for="set-voice"><span class="switch-text"><span class="switch-title" data-i18n="setVoice"></span><span class="switch-hint" data-i18n="setVoiceHint"></span></span><input id="set-voice" class="switch" type="checkbox" role="switch" /></label>
+              <label class="set-switch" for="set-auto"><span class="switch-text"><span class="switch-title" data-i18n="setAutoShot"></span><span class="switch-hint" data-i18n="setAutoShotHint"></span></span><input id="set-auto" class="switch" type="checkbox" role="switch" /></label>
+              <h3 class="set-group" data-i18n="setScreen"></h3>
+              <label class="set-switch" for="set-grid"><span class="switch-text"><span class="switch-title" data-i18n="setGrid"></span></span><input id="set-grid" class="switch" type="checkbox" role="switch" /></label>
+              <label class="set-switch" for="set-mic"><span class="switch-text"><span class="switch-title" data-i18n="setMic"></span></span><input id="set-mic" class="switch" type="checkbox" role="switch" /></label>
+              <h3 class="set-group" data-i18n="language"></h3>
+              <div class="segmented segmented-sm" role="radiogroup">
+                <button type="button" role="radio" aria-checked="false" data-lang="en">EN</button>
+                <button type="button" role="radio" aria-checked="false" data-lang="ru">RU</button>
+                <button type="button" role="radio" aria-checked="false" data-lang="uz">UZ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: mode switch, then gallery · shutter · switch camera -->
+        <div class="bottom-bar">
+          <div id="mode-switch" class="mode-switch" role="radiogroup" data-i18n-aria="captureMode">
+            <button type="button" role="radio" aria-checked="false" data-mode="cinematic" data-i18n="modeCinematic"></button>
+            <button type="button" role="radio" aria-checked="true" data-mode="video" data-i18n="modeVideo"></button>
+            <button type="button" role="radio" aria-checked="false" data-mode="photo" data-i18n="modePhoto"></button>
+          </div>
+          <div class="controls">
+            <button id="btn-library" type="button" class="lib-btn" data-i18n-aria="libraryTitle">
+              <span class="lib-thumb-wrap">
+                <img id="lib-thumb" class="lib-thumb" alt="" hidden />
+                <span id="lib-icon" class="lib-icon" data-icon="library"></span>
+              </span>
+              <span id="lib-count" class="lib-count" hidden></span>
+            </button>
+            <button id="btn-record" type="button" class="rec-btn" data-state="idle" data-i18n-aria="record">
+              <span class="rec-inner"></span>
+            </button>
+            <button id="btn-flip" type="button" class="round-btn round-btn-lg" data-i18n-aria="flip">
+              <span data-icon="flip"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Screen 3 — My photos & videos
+         ===================================================================== -->
+    <section id="screen-library" class="screen screen-library" aria-labelledby="library-title">
+      <header class="page-header">
+        <button id="btn-library-back" type="button" class="round-btn" data-i18n-aria="back">
+          <span data-icon="back"></span>
+        </button>
+        <div class="page-title-wrap">
+          <h2 id="library-title" class="page-title" data-i18n="libraryTitle"></h2>
+          <p id="library-info" class="page-subtitle"></p>
+        </div>
+      </header>
+      <div id="library-grid" class="library-grid"></div>
+      <div id="library-empty" class="library-empty" hidden>
+        <span class="library-empty-icon" data-icon="library"></span>
+        <p class="library-empty-title" data-i18n="libraryEmpty"></p>
+        <p class="library-empty-hint" data-i18n="libraryEmptyHint"></p>
+      </div>
+      <p id="library-error" class="library-error" data-i18n="libraryError" hidden></p>
+    </section>
+
+    <!-- =====================================================================
+         Screen 4 — Player (video or photo)
+         ===================================================================== -->
+    <section id="screen-player" class="screen screen-player" aria-labelledby="player-title">
+      <header class="page-header">
+        <button id="btn-player-back" type="button" class="round-btn" data-i18n-aria="back">
+          <span data-icon="back"></span>
+        </button>
+        <div class="page-title-wrap">
+          <h2 id="player-title" class="page-title"></h2>
+          <p id="player-meta" class="page-subtitle"></p>
+        </div>
+      </header>
+      <div class="player-wrap">
+        <video id="player-video" class="player-video" controls playsinline preload="metadata"></video>
+        <img id="player-photo" class="player-video player-photo" alt="" hidden />
+      </div>
+      <p id="player-warning" class="player-warning" data-i18n="notSavedWarning" hidden></p>
+      <div class="player-actions">
+        <button id="btn-save-phone" type="button" class="btn-primary btn-with-icon">
+          <span class="btn-icon" data-icon="download"></span><span data-i18n="saveToPhone"></span>
+        </button>
+        <button id="btn-share" type="button" class="btn-secondary btn-with-icon" hidden>
+          <span class="btn-icon" data-icon="share"></span><span data-i18n="share"></span>
+        </button>
+        <button id="btn-delete" type="button" class="btn-danger btn-with-icon">
+          <span class="btn-icon" data-icon="trash"></span><span data-i18n="delete"></span>
+        </button>
+        <p id="player-status" class="player-status" aria-live="polite"></p>
+        <p id="player-hint" class="sheet-hint" hidden></p>
+      </div>
+    </section>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
