@@ -490,6 +490,11 @@ async function openMedia(facing) {
 }
 
 async function attachVideo(track) {
+  if (session) {
+    // A camera just opened already has these settings; tuneCamera won't resend them.
+    session.tunedTrack = track;
+    session.tunedKey = JSON.stringify(videoConstraints(session.facing));
+  }
   els.video.srcObject = new MediaStream([track]);
   const actualFacing = track.getSettings?.().facingMode;
   const mirrored = session?.facing === "user" || actualFacing === "user";
@@ -577,8 +582,15 @@ async function tuneCamera(my, { torch } = {}) {
       advanced.push({ exposureCompensation: Math.min(ec.max, Math.max(ec.min, value)) });
     }
   }
+  const constraints = { ...videoConstraints(my.facing), ...(advanced.length ? { advanced } : {}) };
+  // Every change makes some phones (iPhone) restart the camera for a moment,
+  // so only send settings that differ from what this camera already has.
+  const key = JSON.stringify(constraints);
+  if (my.tunedTrack === track && my.tunedKey === key) return Boolean(caps.torch);
   try {
-    await track.applyConstraints({ ...videoConstraints(my.facing), ...(advanced.length ? { advanced } : {}) });
+    await track.applyConstraints(constraints);
+    my.tunedTrack = track;
+    my.tunedKey = key;
   } catch {
     /* best effort: the camera keeps its current settings */
   }

@@ -7,7 +7,7 @@
  * AI requests (/api/…) are never cached.
  */
 
-const CACHE = "shotcoach-v8";
+const CACHE = "shotcoach-v9";
 
 const APP_SHELL = [
   "/app",
